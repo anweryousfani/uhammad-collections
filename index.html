@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Collections | Zero Gravity™ | Official Store</title>
+    <meta name="description" content="Official Muhammad Collections Store - Zero Gravity™ Premium Fabric Collection by Libas-e-Yousaf.">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { 
+            --gold: #c9a961; 
+            --gold-light: #e5d5a8;
+            --bg: #050505; 
+            --bg-elevated: #0a0a0a;
+            --card: #111111;
+            --text: #f5f5f5;
+            --text-muted: #888;
+            --border: rgba(201, 169, 97, 0.15);
+            --success: #2d5016;
+            --danger: #c0392b;
+            --info: #2980b9;
+            --transition: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+        .preloader.hidden { opacity: 0; visibility: hidden; }
+        .preloader-ring {
+            width: 80px;
+            height: 80px;
+            border: 1px solid var(--border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .preloader-text {
+            margin-top: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+        }
+        .nav.scrolled {
+            background: rgba(5,5,5,0.98);
+            padding: 10px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Left Side: Menu + Logo */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 20px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .dropdown-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 0.6rem;
+            transition: transform 0.3s;
+        }
+        .dropdown.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 10px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            min-width: 280px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+        }
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        .dropdown-item:hover {
+            background: rgba(201, 169, 97, 0.05);
+            color: var(--gold);
+            padding-left: 30px;
+        }
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gold);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .dropdown-item:hover::before {
+            opacity: 1;
+        }
+        .dropdown-item .brand-tag {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Logo */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        .nav-logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            padding: 2px;
+        }
+        .nav-logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        /* Right Side Links */
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(201, 169, 97, 0.03) 0%, transparent 70%);
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1.2s;
+        }
+        .hero-logo-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            padding: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(201, 169, 97, 0.2);
+        }
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            padding: 8px 24px;
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--gold);
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 12px;
+            margin-top: 10px;
+        }
+        .hero-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        .scroll-indicator span {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        /* Collection Header */
+        .collection-header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+        }
+        .collection-label {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+        .collection-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+        }
+        .collection-desc {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Product Grid */
+        .products-section {
+            padding: 0 40px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        .card { 
+            background: var(--card); 
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s;
+        }
+        .card:hover {
+            border-color: rgba(201, 169, 97, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .card-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+        }
+        .card img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            filter: brightness(0.9);
+            transition: all 0.8s;
+        }
+        .card:hover img { 
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 30px;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .quick-view {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s;
+        }
+        .card:hover .quick-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .card-content {
+            padding: 25px;
+            text-align: center;
+        }
+        .card-tag {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .card h3 { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem; 
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .card-price { 
+            font-size: 0.9rem; 
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .card-price span {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Modal */
+        .modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.95); 
+            z-index: 2000; 
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s;
+            overflow-y: auto;
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+        .modal-content { 
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            max-width: 1000px;
+            width: 90%;
+            max-height: 95vh;
+            overflow-y: auto;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            animation: modalIn 0.5s;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: rotate(90deg);
+        }
+        .modal-image {
+            position: relative;
+            overflow: hidden;
+        }
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .modal-details {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-tag {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        .modal-price {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+        .modal-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .form-section-title {
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-section-title::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label { 
+            font-size: 0.65rem; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block; 
+            margin-bottom: 6px;
+        }
+        input, select, textarea { 
+            width: 100%; 
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 12px; 
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .payment-option {
+            border: 1px solid var(--border);
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        .payment-option:hover {
+            border-color: rgba(201, 169, 97, 0.4);
+            background: rgba(201, 169, 97, 0.02);
+        }
+        .payment-option.selected {
+            border-color: var(--gold);
+            background: rgba(201, 169, 97, 0.05);
+        }
+        .payment-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .payment-option.selected .payment-radio {
+            border-color: var(--gold);
+        }
+        .payment-radio::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .payment-option.selected .payment-radio::after {
+            opacity: 1;
+        }
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--card);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .payment-details h4 {
+            font-size: 0.85rem;
+            margin-bottom: 3px;
+            font-weight: 500;
+        }
+        .payment-details p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .payment-badge {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .badge-cod { background: var(--success); color: white; }
+        .badge-online { background: var(--info); color: white; }
+
+        /* Payment Info Box */
+        .payment-info-box {
+            background: rgba(201, 169, 97, 0.05);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .payment-info-box.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        .payment-info-box h4 {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .account-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+        .account-detail:last-child {
+            border-bottom: none;
+        }
+        .account-detail label {
+            margin: 0;
+            color: var(--text-muted);
+        }
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 5px 15px;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .copy-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+        .copy-btn.copied {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        .upload-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        .file-input-label {
+            display: block;
+            padding: 12px;
+            background: transparent;
+            border: 2px dashed var(--border);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .file-input-label:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .file-input-label.has-file {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(45, 80, 22, 0.1);
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: rgba(201, 169, 97, 0.05);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .summary-row.discount {
+            color: var(--success);
+        }
+        .summary-row.total {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .summary-row.pending {
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        .submit-btn { 
+            background: var(--gold);
+            color: #000;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
+        }
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Success Message */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+        .success-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            animation: scaleIn 0.5s;
+        }
+        .success-overlay h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+        .success-overlay p {
+            color: var(--text-muted);
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .order-id {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin: 20px 0;
+            padding: 15px 30px;
+            border: 1px solid var(--border);
+        }
+        .payment-instructions {
+            background: rgba(201, 169, 97, 0.05);
+            border: 1px solid var(--border);
+            padding: 25px;
+            max-width: 500px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .payment-instructions h3 {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .payment-instructions ol {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+        .payment-instructions li {
+            margin-bottom: 8px;
+        }
+        .success-actions {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+        .success-btn {
+            padding: 15px 30px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .success-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+        .success-btn.primary {
+            background: var(--gold);
+            color: #000;
+        }
+        .success-btn.primary:hover {
+            background: var(--gold-light);
+        }
+
+        /* Email Preview */
+        .email-preview {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 4000;
+            display: none;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .email-preview.active {
+            display: block;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .email-header {
+            background: #000;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .email-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .email-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .email-body {
+            padding: 40px 30px;
+        }
+        .email-order-number {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--gold);
+        }
+        .email-order-number span {
+            display: block;
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .email-order-number strong {
+            font-size: 1.3rem;
+            color: #000;
+            letter-spacing: 2px;
+        }
+        .email-section {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 30px;
+        }
+        .email-section:last-child {
+            border-bottom: none;
+        }
+        .email-section h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .product-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .product-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .product-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        .product-details p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 3px;
+        }
+        .product-details .price {
+            color: #000;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .totals-table {
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .totals-table td {
+            padding: 8px 0;
+        }
+        .totals-table td:last-child {
+            text-align: right;
+            font-weight: 500;
+        }
+        .totals-table .total-row {
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-top: 2px solid #000;
+            padding-top: 15px;
+        }
+        .payment-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        .status-paid { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-cod { background: #d1ecf1; color: #0c5460; }
+        
+        .payment-details-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+        .payment-details-box h4 {
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .payment-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.85rem;
+        }
+        .payment-detail-row:last-child {
+            border-bottom: none;
+        }
+        .payment-detail-row strong {
+            color: #000;
+        }
+
+        .customer-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .info-block h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .info-block p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .email-footer {
+            background: #f5f5f5;
+            padding: 30px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .email-footer a {
+            color: #000;
+            text-decoration: none;
+        }
+        .close-preview {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            padding: 3px;
+            margin-bottom: 20px;
+        }
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* Animations */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .modal-content { grid-template-columns: 1fr; }
+            .modal-image { height: 300px; }
+            .form-row { grid-template-columns: 1fr; }
+            .customer-info-grid { grid-template-columns: 1fr; }
+            .nav-left { gap: 15px; }
+            .nav-logo-text { display: none; }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .dropdown-menu { left: -50px; }
+            .products-section { padding: 0 20px 60px; }
+            .grid { grid-template-columns: 1fr; }
+            .modal-details { padding: 25px; }
+            .success-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-ring"></div>
+        <div class="preloader-text">Muhammad Collections</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-left">
+            <!-- Categories Dropdown -->
+            <div class="dropdown" id="categoryDropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown()">
+                    Categories
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item" onclick="filterCategory('zero-gravity')">
+                        ZERO GRAVITY™
+                        <span class="brand-tag">By Libas-e-Yousaf</span>
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="filterCategory('muhammad-collections')">
+                        Muhammad Collections
+                        <span class="brand-tag">Premium Fabrics</span>
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="filterCategory('junaid-jamshed')">
+                        J. Junaid Jamshed
+                        <span class="brand-tag">Men's Collection</span>
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="filterCategory('alkaram')">
+                        Al-Karam
+                        <span class="brand-tag">Luxury Fabrics</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Logo -->
+            <a href="#" class="nav-logo">
+                <img src="/mnt/kimi/upload/logo.jpeg" alt="Muhammad Collections" class="nav-logo-img">
+                <span class="nav-logo-text">MC</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <img src="/mnt/kimi/upload/logo.jpeg" alt="Muhammad Collections" class="hero-logo-large">
+            <div class="hero-badge">Est. 1995</div>
+            <h1>Muhammad<span>Collections</span></h1>
+            <p class="hero-subtitle">Premium Fabrics & Fragrances</p>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('collection').scrollIntoView({behavior: 'smooth'})">
+            <span>Explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="collection-header">
+        <span class="collection-label">New Arrival</span>
+        <h2 class="collection-title">ZERO GRAVITY™</h2>
+        <p class="collection-desc">
+            Experience weightless luxury with our signature unstitched fabric collection. 
+            Each piece is meticulously crafted to defy expectations.
+        </p>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div id="gallery" class="grid"></div>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="portal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePortal()">×</button>
+            <div class="modal-image">
+                <img id="modalImg" src="" alt="">
+            </div>
+            <div class="modal-details">
+                <span class="modal-tag">Zero Gravity™ Collection</span>
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <div class="modal-price" id="modalPrice"></div>
+                <p class="modal-desc">
+                    Premium quality unstitched fabric with exquisite texture and finish. 
+                    Perfect for formal occasions and everyday elegance.
+                </p>
+                
+                <form id="orderForm" onsubmit="event.preventDefault(); sendOrder();">
+                    <!-- Customer Information -->
+                    <div class="form-section">
+                        <div class="form-section-title">Customer Information</div>
+                        
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="c_name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="c_email" required placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" id="c_phone" required placeholder="+92 300 1234567">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Complete Shipping Address *</label>
+                            <textarea id="c_addr" required placeholder="House #, Street, Area, City, Province"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Order Details -->
+                    <div class="form-section">
+                        <div class="form-section-title">Order Details</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <input type="number" id="c_qty" value="1" min="1" max="10" onchange="updateTotal()">
+                            </div>
+                            <div class="form-group">
+                                <label>Fabric Length</label>
+                                <select id="c_len" onchange="updateTotal()">
+                                    <option value="4.5">4.5 Meters (Standard)</option>
+                                    <option value="5.0">5.0 Meters (+500 PKR)</option>
+                                    <option value="5.5">5.5 Meters (+1000 PKR)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="form-section">
+                        <div class="form-section-title">Payment Method</div>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-option selected" onclick="selectPayment('cod')" id="pay-cod">
+                                <div class="payment-radio"></div>
+                                <div class="payment-icon">💵</div>
+                                <div class="payment-details">
+                                    <h4>Cash on Delivery (COD)</h4>
+                                    <p>Pay when you receive</p>
+                                </div>
+                                <span class="payment-badge badge-cod">No Advance</span>
+                            </div>
+
+                            <div class="payment-option" onclick="selectPayment('easypaisa')" id="pay-easypaisa">
+                                <div class="payment-radio"></div>
+                                <div class="payment-icon" style="background: #ffc107; color: #000; font-weight: bold; font-size: 0.7rem;">EP</div>
+                                <div class="payment-details">
+                                    <h4>EasyPaisa</h4>
+                                    <p>Mobile wallet transfer</p>
+                                </div>
+                                <span class="payment-badge badge-online">Instant</span>
+                            </div>
+
+                            <div class="payment-option" onclick="selectPayment('jazzcash')" id="pay-jazzcash">
+                                <div class="payment-radio"></div>
+                                <div class="payment-icon" style="background: #9c27b0; color: white; font-weight: bold; font-size: 0.7rem;">JC</div>
+                                <div class="payment-details">
+                                    <h4>JazzCash</h4>
+                                    <p>Mobile wallet transfer</p>
+                                </div>
+                                <span class="payment-badge badge-online">Instant</span>
+                            </div>
+
+                            <div class="payment-option" onclick="selectPayment('bank')" id="pay-bank">
+                                <div class="payment-radio"></div>
+                                <div class="payment-icon">🏦</div>
+                                <div class="payment-details">
+                                    <h4>Bank Transfer</h4>
+                                    <p>Direct bank deposit</p>
+                                </div>
+                                <span class="payment-badge badge-online">Secure</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Info Boxes -->
+                        <div class="payment-info-box active" id="info-cod">
+                            <h4>📦 Cash on Delivery</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                                Pay the full amount to the delivery courier when you receive your order. 
+                                Additional COD charges may apply.
+                            </p>
+                        </div>
+
+                        <div class="payment-info-box" id="info-easypaisa">
+                            <h4>📱 EasyPaisa Account Details</h4>
+                            <div class="account-detail">
+                                <label>Account Title</label>
+                                <span>Muhammad Yousuf</span>
+                            </div>
+                            <div class="account-detail">
+                                <label>Mobile Number</label>
+                                <div>
+                                    <span id="ep-number">0317-2582336</span>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('ep-number', this)">Copy</button>
+                                </div>
+                            </div>
+                            <div class="account-detail">
+                                <label>Account Type</label>
+                                <span>EasyPaisa Wallet</span>
+                            </div>
+                            <div class="upload-section">
+                                <label>Upload Payment Screenshot *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="ep-screenshot" accept="image/*" onchange="handleFileSelect(this, 'ep')">
+                                    <label for="ep-screenshot" class="file-input-label" id="ep-label">
+                                        Click to upload screenshot or drag & drop
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-info-box" id="info-jazzcash">
+                            <h4>📱 JazzCash Account Details</h4>
+                            <div class="account-detail">
+                                <label>Account Title</label>
+                                <span>Muhammad Yousuf</span>
+                            </div>
+                            <div class="account-detail">
+                                <label>Mobile Number</label>
+                                <div>
+                                    <span id="jc-number">0317-2582336</span>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('jc-number', this)">Copy</button>
+                                </div>
+                            </div>
+                            <div class="account-detail">
+                                <label>Account Type</label>
+                                <span>JazzCash Wallet</span>
+                            </div>
+                            <div class="upload-section">
+                                <label>Upload Payment Screenshot *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="jc-screenshot" accept="image/*" onchange="handleFileSelect(this, 'jc')">
+                                    <label for="jc-screenshot" class="file-input-label" id="jc-label">
+                                        Click to upload screenshot or drag & drop
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-info-box" id="info-bank">
+                            <h4>🏦 Bank Account Details</h4>
+                            <div class="account-detail">
+                                <label>Bank Name</label>
+                                <span>Habib Bank Limited (HBL)</span>
+                            </div>
+                            <div class="account-detail">
+                                <label>Account Title</label>
+                                <span>Muhammad Yousuf</span>
+                            </div>
+                            <div class="account-detail">
+                                <label>Account Number</label>
+                                <div>
+                                    <span id="bank-acc">12345678901234</span>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('bank-acc', this)">Copy</button>
+                                </div>
+                            </div>
+                            <div class="account-detail">
+                                <label>IBAN</label>
+                                <div>
+                                    <span id="bank-iban">PK36HABB000012345678901234</span>
+                                    <button type="button" class="copy-btn" onclick="copyToClipboard('bank-iban', this)">Copy</button>
+                                </div>
+                            </div>
+                            <div class="account-detail">
+                                <label>Branch Code</label>
+                                <span>0123</span>
+                            </div>
+                            <div class="upload-section">
+                                <label>Upload Payment Receipt *</label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="bank-screenshot" accept="image/*" onchange="handleFileSelect(this, 'bank')">
+                                    <label for="bank-screenshot" class="file-input-label" id="bank-label">
+                                        Click to upload receipt or drag & drop
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="p_name">
+                    <input type="hidden" id="base_price" value="4000">
+                    <input type="hidden" id="payment_method" value="cod">
+                    
+                    <!-- Order Summary -->
+                    <div class="summary-box">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal">4,000 PKR</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span id="summaryShipping">250 PKR</span>
+                        </div>
+                        <div class="summary-row" id="codFeeRow" style="display: none;">
+                            <span>COD Fee</span>
+                            <span>150 PKR</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="summaryTotal">4,250 PKR</span>
+                        </div>
+                        <div class="summary-row pending" id="paymentStatus">
+                            <span>Payment Status</span>
+                            <span>Pay on Delivery</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="successOverlay" class="success-overlay">
+        <div class="success-icon">✓</div>
+        <h2>Thank You</h2>
+        <p>Your order has been received and is being processed.</p>
+        <p>A confirmation email has been sent to <span id="confirmEmail" style="color: var(--gold);"></span></p>
+        <div class="order-id" id="displayOrderId">MC-ZG-XXXXX</div>
+        
+        <div class="payment-instructions" id="paymentInstructions">
+            <!-- Dynamic payment instructions -->
+        </div>
+        
+        <div class="success-actions">
+            <button class="success-btn" onclick="continueShopping()">Continue Shopping</button>
+            <button class="success-btn primary" onclick="viewEmailConfirmation()">View Email Confirmation</button>
+        </div>
+    </div>
+
+    <!-- Email Preview -->
+    <div id="emailPreview" class="email-preview">
+        <button class="close-preview" onclick="closeEmailPreview()">Close Preview</button>
+        <div class="email-container" id="emailContent"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <img src="/mnt/kimi/upload/logo.jpeg" alt="Muhammad Collections" class="footer-logo">
+        <p class="footer-text">Premium Quality Since 1995</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Shipping Info</a>
+        </div>
+        <p class="footer-text">© 2024 Muhammad Collections. All rights reserved.</p>
+    </footer>
+
+<script>
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+    const CONFIG = {
+        EMAILJS: {
+            KEY: "qLN3VE09GqCkYt_pT",
+            SERVICE_ID: "service_oftxa1f",
+            TEMPLATE_ID: "template_mar3ztq",
+            CUSTOMER_TEMPLATE_ID: "template_customer",
+        },
+        WHATSAPP: "923172582336",
+        BRAND_EMAIL: "orders@muhammadcollections.com",
+        BASE_PRICE: 4000,
+        LENGTH_PRICING: { "4.5": 0, "5.0": 500, "5.5": 1000 },
+        SHIPPING_COST: 250,
+        COD_FEE: 150,
+        COLLECTION_NAME: "Zero Gravity™",
+        BRAND_NAME: "Muhammad Collections",
+        
+        // Payment Details
+        PAYMENT: {
+            easypaisa: { name: "Muhammad Yousuf", number: "0317-2582336" },
+            jazzcash: { name: "Muhammad Yousuf", number: "0317-2582336" },
+            bank: {
+                name: "Habib Bank Limited (HBL)",
+                accountTitle: "Muhammad Yousuf",
+                accountNumber: "12345678901234",
+                iban: "PK36HABB000012345678901234",
+                branchCode: "0123"
+            }
+        }
+    };
+
+    // ==========================================
+    // PRODUCT DATA - Using uploaded images
+    // ==========================================
+    const PRODUCTS = [
+        { id: "ZG376", name: "Alps Blue", image: "/mnt/kimi/upload/Alps Blue.jpeg", price: 4000, tag: "Premium", sku: "ZG-376" },
+        { id: "ZG379", name: "Blackish", image: "/mnt/kimi/upload/Blackish.jpeg", price: 4000, tag: "Classic", sku: "ZG-379" },
+        { id: "ZG374", name: "Bottle Green", image: "/mnt/kimi/upload/Bottle green.jpeg", price: 4000, tag: "New", sku: "ZG-374" },
+        { id: "ZG380", name: "Carolina", image: "/mnt/kimi/upload/Carolina.jpeg", price: 4000, tag: "Exclusive", sku: "ZG-380" },
+        { id: "ZG378", name: "Diamond Blue", image: "/mnt/kimi/upload/Diamond blue.jpeg", price: 4000, tag: "Premium", sku: "ZG-378" },
+        { id: "ZG375", name: "Gaachi", image: "/mnt/kimi/upload/Gaachi.jpeg", price: 4500, tag: "Luxury", sku: "ZG-375" },
+        { id: "ZG381", name: "It's Gray", image: "/mnt/kimi/upload/It's Gray.jpeg", price: 4000, tag: "Trending", sku: "ZG-381" },
+        { id: "ZG369", name: "Majestic", image: "/mnt/kimi/upload/Majestic.jpeg", price: 4000, tag: "Bestseller", sku: "ZG-369" },
+        { id: "ZG371", name: "Premium White", image: "/mnt/kimi/upload/Premium white.jpeg", price: 4000, tag: "Classic", sku: "ZG-371" },
+        { id: "ZG382", name: "Pumpkin", image: "/mnt/kimi/upload/Pumpkin.jpeg", price: 4000, tag: "Limited", sku: "ZG-382" },
+        { id: "ZH370", name: "Rich Cream", image: "/mnt/kimi/upload/Rich cream.jpeg", price: 4000, tag: "Premium", sku: "ZH-370" },
+        { id: "ZG372", name: "Rust Brown", image: "/mnt/kimi/upload/Rust Brown.jpeg", price: 4000, tag: "Trending", sku: "ZG-372" },
+        { id: "ZG377", name: "Sea Weed", image: "/mnt/kimi/upload/Seaweed.jpeg", price: 4000, tag: "Exclusive", sku: "ZG-377" },
+        { id: "ZG383", name: "Shell", image: "/mnt/kimi/upload/Shell.jpeg", price: 4000, tag: "New", sku: "ZG-383" },
+        { id: "ZG373", name: "Storm", image: "/mnt/kimi/upload/Strom.jpeg", price: 4000, tag: "Classic", sku: "ZG-373" }
+    ];
+
+    let currentOrder = null;
+    let selectedPaymentMethod = 'cod';
+    let uploadedFile = null;
+    let lastOrderData = null;
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('hidden');
+        }, 1500);
+
+        emailjs.init(CONFIG.EMAILJS.KEY);
+        renderGallery();
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('categoryDropdown');
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    });
+
+    // ==========================================
+    // DROPDOWN MENU
+    // ==========================================
+    function toggleDropdown() {
+        document.getElementById('categoryDropdown').classList.toggle('active');
+    }
+
+    function filterCategory(category) {
+        document.getElementById('categoryDropdown').classList.remove('active');
+        
+        // Update collection title based on category
+        const titles = {
+            'zero-gravity': 'ZERO GRAVITY™',
+            'muhammad-collections': 'Muhammad Collections',
+            'junaid-jamshed': 'J. Junaid Jamshed',
+            'alkaram': 'Al-Karam'
+        };
+        
+        document.querySelector('.collection-title').textContent = titles[category] || 'ZERO GRAVITY™';
+        
+        // Scroll to collection
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        
+        // Here you would filter products based on category
+        // For now, showing all products
+    }
+
+    // ==========================================
+    // PRODUCT RENDERING
+    // ==========================================
+    function renderGallery() {
+        const gallery = document.getElementById('gallery');
+        gallery.innerHTML = '';
+        
+        PRODUCTS.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.innerHTML = `
+                <div class="card-image-wrapper">
+                    <img src="${product.image}" 
+                         alt="${product.name}"
+                         loading="lazy"
+                         onerror="this.src='https://via.placeholder.com/400x400/111/c9a961?text=${encodeURIComponent(product.name)}'">
+                    <div class="card-overlay">
+                        <button class="quick-view" onclick="event.stopPropagation(); openPortal('${product.id}')">Quick View</button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <span class="card-tag">${product.tag}</span>
+                    <h3>${product.name}</h3>
+                    <div class="card-price"><span>${product.price.toLocaleString()}</span> PKR</div>
+                </div>
+            `;
+            card.addEventListener('click', () => openPortal(product.id));
+            gallery.appendChild(card);
+        });
+    }
+
+    // ==========================================
+    // MODAL FUNCTIONS
+    // ==========================================
+    function openPortal(productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+        
+        currentOrder = { product, quantity: 1, length: "4.5", customer: {} };
+        
+        document.getElementById('modalImg').src = product.image;
+        document.getElementById('modalTitle').textContent = product.name;
+        document.getElementById('modalPrice').textContent = product.price.toLocaleString() + ' PKR';
+        document.getElementById('p_name').value = product.name;
+        document.getElementById('base_price').value = product.price;
+        
+        document.getElementById('portal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        selectPayment('cod');
+        updateTotal();
+    }
+
+    function closePortal() {
+        document.getElementById('portal').classList.remove('active');
+        document.body.style.overflow = '';
+        document.getElementById('orderForm').reset();
+        uploadedFile = null;
+        currentOrder = null;
+    }
+
+    // ==========================================
+    // PAYMENT FUNCTIONS
+    // ==========================================
+    function selectPayment(method) {
+        selectedPaymentMethod = method;
+        document.getElementById('payment_method').value = method;
+        
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+        document.getElementById(`pay-${method}`).classList.add('selected');
+        
+        document.querySelectorAll('.payment-info-box').forEach(box => box.classList.remove('active'));
+        document.getElementById(`info-${method}`).classList.add('active');
+        
+        updateTotal();
+    }
+
+    function copyToClipboard(elementId, btn) {
+        const text = document.getElementById(elementId).textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = 'Copy';
+                btn.classList.remove('copied');
+            }, 2000);
+        });
+    }
+
+    function handleFileSelect(input, type) {
+        if (input.files && input.files[0]) {
+            uploadedFile = input.files[0];
+            const label = document.getElementById(`${type}-label`);
+            label.textContent = `✓ ${input.files[0].name}`;
+            label.classList.add('has-file');
+        }
+    }
+
+    // ==========================================
+    // ORDER CALCULATIONS
+    // ==========================================
+    function updateTotal() {
+        const qty = parseInt(document.getElementById('c_qty').value) || 1;
+        const length = document.getElementById('c_len').value;
+        const basePrice = parseInt(document.getElementById('base_price').value) || CONFIG.BASE_PRICE;
+        
+        const extraCharge = CONFIG.LENGTH_PRICING[length] || 0;
+        const unitPrice = basePrice + extraCharge;
+        const subtotal = unitPrice * qty;
+        const shipping = CONFIG.SHIPPING_COST;
+        const codFee = selectedPaymentMethod === 'cod' ? CONFIG.COD_FEE : 0;
+        const total = subtotal + shipping + codFee;
+        
+        document.getElementById('summarySubtotal').textContent = subtotal.toLocaleString() + ' PKR';
+        document.getElementById('summaryShipping').textContent = shipping.toLocaleString() + ' PKR';
+        document.getElementById('summaryTotal').textContent = total.toLocaleString() + ' PKR';
+        
+        document.getElementById('codFeeRow').style.display = codFee > 0 ? 'flex' : 'none';
+        
+        const statusTexts = {
+            cod: 'Pay on Delivery',
+            easypaisa: 'Pending Verification',
+            jazzcash: 'Pending Verification',
+            bank: 'Pending Verification'
+        };
+        document.getElementById('paymentStatus').innerHTML = `
+            <span>Payment Status</span>
+            <span>${statusTexts[selectedPaymentMethod]}</span>
+        `;
+        
+        if (currentOrder) {
+            currentOrder.quantity = qty;
+            currentOrder.length = length;
+        }
+    }
+
+    // ==========================================
+    // ORDER PROCESSING
+    // ==========================================
+    function sendOrder() {
+        const formData = {
+            name: document.getElementById('c_name').value.trim(),
+            email: document.getElementById('c_email').value.trim(),
+            phone: document.getElementById('c_phone').value.trim(),
+            address: document.getElementById('c_addr').value.trim()
+        };
+        
+        if (!validateForm(formData)) return;
+        
+        if (selectedPaymentMethod !== 'cod' && !uploadedFile) {
+            alert('Please upload payment screenshot/receipt');
+            return;
+        }
+        
+        currentOrder.customer = formData;
+        
+        const extraCharge = CONFIG.LENGTH_PRICING[currentOrder.length] || 0;
+        const unitPrice = currentOrder.product.price + extraCharge;
+        const subtotal = unitPrice * currentOrder.quantity;
+        const shipping = CONFIG.SHIPPING_COST;
+        const codFee = selectedPaymentMethod === 'cod' ? CONFIG.COD_FEE : 0;
+        const total = subtotal + shipping + codFee;
+        const orderId = generateOrderId();
+        const orderDate = new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+        });
+        
+        const paymentDetails = getPaymentDetails(selectedPaymentMethod);
+        
+        lastOrderData = {
+            order_id: orderId,
+            order_date: orderDate,
+            customer_name: formData.name,
+            customer_email: formData.email,
+            customer_phone: formData.phone,
+            customer_address: formData.address,
+            product_id: currentOrder.product.id,
+            product_name: currentOrder.product.name,
+            product_image: currentOrder.product.image,
+            product_sku: currentOrder.product.sku,
+            cutting: currentOrder.length + ' Meters',
+            quantity: currentOrder.quantity,
+            unit_price: unitPrice,
+            subtotal: subtotal,
+            shipping: shipping,
+            cod_fee: codFee,
+            total: total,
+            payment_method: getPaymentMethodName(selectedPaymentMethod),
+            payment_status: selectedPaymentMethod === 'cod' ? 'Cash on Delivery' : 'Pending Verification',
+            payment_details: paymentDetails,
+            has_attachment: uploadedFile ? 'Yes' : 'No'
+        };
+        
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Processing...';
+        
+        emailjs.send(CONFIG.EMAILJS.SERVICE_ID, CONFIG.EMAILJS.TEMPLATE_ID, {
+            ...lastOrderData,
+            unit_price: unitPrice.toLocaleString() + ' PKR',
+            subtotal: subtotal.toLocaleString() + ' PKR',
+            shipping: shipping.toLocaleString() + ' PKR',
+            cod_fee: codFee.toLocaleString() + ' PKR',
+            total: total.toLocaleString() + ' PKR'
+        }).then(() => {
+            showSuccess(orderId, formData.email, formData.phone);
+            sendWhatsAppNotification(lastOrderData);
+        }).catch((err) => {
+            console.error('Error:', err);
+            btn.disabled = false;
+            btn.textContent = 'Place Order';
+            alert('Order received! We will contact you shortly.');
+        });
+    }
+
+    function validateForm(data) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+        
+        if (!data.name || data.name.length < 3) {
+            alert('Please enter your full name');
+            return false;
+        }
+        if (!emailRegex.test(data.email)) {
+            alert('Please enter a valid email address');
+            return false;
+        }
+        if (!phoneRegex.test(data.phone) || data.phone.length < 10) {
+            alert('Please enter a valid phone number');
+            return false;
+        }
+        if (!data.address || data.address.length < 10) {
+            alert('Please enter complete shipping address');
+            return false;
+        }
+        return true;
+    }
+
+    function generateOrderId() {
+        const timestamp = Date.now().toString(36).toUpperCase();
+        const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+        return `MC-ZG-${timestamp}-${random}`;
+    }
+
+    function getPaymentMethodName(method) {
+        const names = {
+            cod: 'Cash on Delivery (COD)',
+            easypaisa: 'EasyPaisa',
+            jazzcash: 'JazzCash',
+            bank: 'Bank Transfer (HBL)'
+        };
+        return names[method] || method;
+    }
+
+    function getPaymentDetails(method) {
+        if (method === 'cod') return 'Pay on delivery';
+        if (method === 'easypaisa') return `EasyPaisa: ${CONFIG.PAYMENT.easypaisa.number}`;
+        if (method === 'jazzcash') return `JazzCash: ${CONFIG.PAYMENT.jazzcash.number}`;
+        if (method === 'bank') return `HBL Acc: ${CONFIG.PAYMENT.bank.accountNumber}`;
+        return '';
+    }
+
+    // ==========================================
+    // NOTIFICATIONS
+    // ==========================================
+    function sendWhatsAppNotification(data) {
+        const message = `*${CONFIG.BRAND_NAME} - New Order*%0A%0A` +
+            `*Order ID:* ${data.order_id}%0A` +
+            `*Payment:* ${data.payment_method}%0A` +
+           
